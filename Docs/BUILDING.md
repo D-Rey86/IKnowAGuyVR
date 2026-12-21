@@ -14,7 +14,7 @@ dotnet build ModPlugin/VRCompanion/VRCompanion.csproj -c Release '-p:GameDir=H:/
 For release packages:
 
 ```powershell
-powershell.exe -NoProfile -File Tools/Build-Release.ps1 -Tag 1.0.1-local -GameDir 'H:/Games/Steam/steamapps/common/I Know a Guy'
+powershell.exe -NoProfile -File Tools/Build-Release.ps1 -Tag 1.0.2-local -GameDir 'H:/Games/Steam/steamapps/common/I Know a Guy'
 ```
 
 Populate the build dependency cache with the pinned archives in `Release/dependencies.json` and the matching third-party notices. The default cache is `Tools/Downloads/release-dependencies` and can be set with `-DependencyCache`. Use a fresh tag each time. Outputs go to `Builds/Releases/<tag>`: separate VR and Companion ZIPs, an allowlisted source ZIP, source-file hashes, artifact hashes and a build receipt. Version labels come from each plugin's source. A base Git commit alone does not identify uncommitted changes; the archived source and hashes do.
@@ -23,4 +23,4 @@ Normal Release builds exclude the optional gameplay audit classes. `-p:Diagnosti
 
 Standalone checks live under `Tools/*Checks` and require a .NET 9 SDK for the projects targeting net9.0. For example, run `dotnet run --project Tools/WristSettingsChecks -c Release '-p:GameDir=H:/Games/Steam/steamapps/common/I Know a Guy'`. They verify math, settings migration, report handling and network serialization; they do not establish native gameplay or visual correctness. `Tools/ReleaseChecks/Check-Package.ps1` exercises installer transitions and failure cases against disposable fixtures using the supported game binaries. Its WorkRoot must be new and on the same volume as ReferenceGame because fixtures hardlink the immutable game binaries; never launch those fixtures.
 
-The native rendering contract is specific to the binary hashes in `EngineBinaryContract.cs`. Updating those hashes without verifying native ABI and rendering behavior is not a compatibility fix.
+Game binary hashes in package.json identify build references only. Check native entry points and layouts directly and verify stereo startup after engine changes.

@@ -1,4 +1,11 @@
-# I Know a Guy VR 1.0.1
+# I Know a Guy VR 1.0.2
+
+- Fixed VR startup after the Steam update. The installer and plugin allow changed game binaries. Missing required files and conflicting loaders are still checked.
+- If an update removes the OpenXR entry in boot.config, the VR mod backs up the file and restores the missing entry. Restart once for Unity to read it. Installing this update restores it immediately.
+- Press left Menu on Touch controllers to pause or resume. Double-clicking the movement stick still works, including with swapped sticks.
+- The combined D-Rey Mods download includes both packages. Choose one per game copy.
+
+## Previous release
 
 **1.0.1** bundles installation dependencies in both player ZIPs. BepInEx, its .NET runtime and the Unity libraries used for first-launch interop generation are included. The VR package also includes the native OpenXR provider and loader. Both installer and manual setup use these bundled files.
 

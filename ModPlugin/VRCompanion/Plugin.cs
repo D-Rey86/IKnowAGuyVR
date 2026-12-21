@@ -8,6 +8,6 @@ namespace IKnowAGuyVR.Companion;
 [BepInDependency("iknowaguyvr.subsystemprobe",BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
-    internal const string Version="1.0.1";
+    internal const string Version="1.0.2";
     public override void Load()=>NetworkPoseRuntime.Initialize(false,message=>Log.LogInfo(message));
 }

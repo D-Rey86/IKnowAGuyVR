@@ -11,7 +11,7 @@ internal static class VrControlReference
         fold.style.color=new Color(1,.843f,.176f);fold.style.fontSize=page.Pause?18:15;
         fold.style.marginTop=16;fold.style.marginBottom=16;page.Content.Add(fold);
         Add(fold,page,()=>"Left primary = X on Touch / A on Index. Left secondary = Y on Touch / B on Index.");
-        Add(fold,page,()=>"MOVE: "+VrControls.MoveStick+". TURN: "+VrControls.TurnStick+". SPRINT: Hold movement stick click. PAUSE: Double-click movement stick.");
+        Add(fold,page,()=>"MOVE: "+VrControls.MoveStick+". TURN: "+VrControls.TurnStick+". SPRINT: Hold movement stick click. PAUSE: Left Menu (Touch) or double-click movement stick.");
         Add(fold,page,()=>"JUMP: "+VrControls.MainPrimary+". RECIPES: "+VrControls.OffPrimary+". CURSOR: "+VrControls.TurnStick+" click toggles the active hand pointer.");
         Add(fold,page,()=>"PICK UP: Grip. Tap grip to keep holding; hold grip and release to let go. USE HELD ITEM: "+VrControls.MainTrigger+". SECONDARY USE: "+VrControls.OffTrigger+". DROP: "+VrControls.OffSecondary+".");
         Add(fold,page,()=>"BUILD: Tap "+VrControls.MainSecondary+". SELL: Hold "+VrControls.MainSecondary+". While placing: that button confirms, "+VrControls.OffSecondary+" cancels, triggers rotate.");

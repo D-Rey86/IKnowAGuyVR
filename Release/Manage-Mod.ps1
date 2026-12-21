@@ -79,8 +79,8 @@ function SetBoot([bool]$Enabled){
 }
 try{
     if($Action -in @('Install','Enable')){
-        foreach($binary in $package.GameBinaries.PSObject.Properties){
-            if((Hash (ChildPath $game $binary.Name)) -ne $binary.Value){throw "Unsupported game build ($($binary.Name)). Expected Steam build $($package.SteamBuild). No files were installed."}
+        foreach($binary in 'UnityPlayer.dll','GameAssembly.dll'){
+            if(!(Test-Path -LiteralPath (ChildPath $game $binary) -PathType Leaf)){throw "Missing game file: $binary"}
         }
     }
     if($Action -eq 'Install'){

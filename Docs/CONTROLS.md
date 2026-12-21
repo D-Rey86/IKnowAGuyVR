@@ -9,7 +9,7 @@ This guide applies to the VR package. The table below uses the default right-han
 | Cycle inventory slots | Right stick up/down during ordinary gameplay |
 | Scroll menus | Turning stick up/down while pointing at a scrollable menu |
 | Sprint | Hold left-stick click |
-| Pause | Double-click left stick |
+| Pause / resume | Press left Menu (Touch) or double-click left stick |
 | Jump | A |
 | Pizza recipes | X opens and closes |
 | Cursor visibility | Right-stick click toggles only the active hand's pointer |
@@ -45,7 +45,7 @@ Grip an item miniature on the belt to equip it. Release over a loop to stow, mov
 | Preferred menu pointer | Right trigger or grip | Left trigger or grip |
 | Wrist display | Left wrist | Right wrist |
 
-In teleport mode, hold the movement stick forward and aim with the hand opposite your selected dominant hand. Release the stick over a valid destination to teleport. With **Swap Motion Sticks** on, move, sprint and pause use the right stick. Turn, scroll, cycle inventory, toggle the cursor and adjust the grabbed journal with the left stick.
+In teleport mode, hold the movement stick forward and aim with the hand opposite your selected dominant hand. Release the stick over a valid destination to teleport. With **Swap Motion Sticks** on, move, sprint and the double-click pause shortcut use the right stick. Menu stays on the physical left controller when exposed by the runtime. Turn, scroll, cycle inventory, toggle the cursor and adjust the grabbed journal with the left stick.
 
 Enable **Seated Play**, sit in your normal playing posture, then use **Calibrate Seated Height**. Height Adjustment fine-tunes eye and hand height without changing world scale. Recalibrate after substantially changing posture.
 

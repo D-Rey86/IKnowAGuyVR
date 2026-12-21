@@ -1,6 +1,6 @@
 # Troubleshooting and reporting problems
 
-If VR does not start, check that the headset is connected, the intended OpenXR runtime is ready, the game build is supported, and the package installed successfully. Launch through Steam normally. On the first launch, wait for BepInEx's interop generation to finish. `BepInEx/LogOutput.log` records its progress or failure.
+If VR does not start, check that the headset is connected, the intended OpenXR runtime is ready, the OpenXR boot line is present, and the package installed successfully. Launch through Steam normally. On the first launch, wait for BepInEx's interop generation to finish. `BepInEx/LogOutput.log` records its progress or failure.
 
 If the headset freezes but the monitor continues, or the game crashes, keep the logs before launching again because a new session can overwrite them. Record what you were doing, whether only the headset froze, and whether the game closed by itself or during exit.
 

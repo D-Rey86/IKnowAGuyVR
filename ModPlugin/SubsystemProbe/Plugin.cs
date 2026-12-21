@@ -15,7 +15,7 @@ namespace IKnowAGuyVR.SubsystemProbe;
 [BepInPlugin("iknowaguyvr.subsystemprobe", "I Know a Guy VR", Plugin.Version)]
 public sealed class Plugin : BasePlugin
 {
-    internal const string Version="1.0.1";
+    internal const string Version="1.0.2";
     internal static string LogPath;
     public override void Load()
     {
@@ -156,6 +156,7 @@ internal static unsafe class Probe
     internal static void Run()
     {
         EngineBinaryContract.ValidateBinary();
+        if (GameplayStereo) OpenXrBoot.RepairIfMissing();
 #if IKAG_DIAGNOSTICS
         string mode = AutomaticGameplay ? "loader-order" : Environment.GetEnvironmentVariable("IKAG_XR_PROBE_MODE");
         if (mode != "inventory" && mode != "create" && mode != "start" && mode != "loader-order")

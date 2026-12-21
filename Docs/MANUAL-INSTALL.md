@@ -5,7 +5,7 @@ Use the files in this ZIP to install the VR mod or flatscreen Companion with Fil
 ## Prepare the game folder
 
 1. Close the game. In Steam, right-click the game and choose **Manage > Browse local files**. The folder containing `I Know a Guy.exe` is the **game folder** in the steps below.
-2. This package supports Steam build **25861408**. To check the installed build, go up from the game folder to `common`, then up to `steamapps`. Open `appmanifest_4173620.acf` in Notepad and read the number next to `buildid`. If the build differs, wait for a compatible release. Resolve any unsupported build or conflicting loader error from the installer before proceeding.
+2. Confirm that the game folder contains UnityPlayer.dll and GameAssembly.dll. Resolve any loader conflicts before proceeding.
 3. Extract your mod ZIP to a separate folder. In File Explorer, turn on **File name extensions** so you can see the full filenames. Create a backup folder outside the game folder. Before replacing or editing any file below, copy the original into that backup and keep track of its location. Keep a list of newly added files so you can undo the installation.
 
 ## Set up BepInEx for either package
@@ -43,7 +43,7 @@ From the extracted Companion package, copy `payload/BepInEx/plugins/IKnowAGuyVR.
 
 For VR, ready your headset and selected OpenXR runtime. Launch normally through Steam. Leave the first launch running while BepInEx generates its interop files from the bundled libraries and the installed game. For VR, open **Settings > VR** after startup.
 
-For updates, close the game and back up the current plugin and any other files you replace. If the new package specifies the same game build and dependencies, copy its plugin and, for VR, its subsystem manifest to the same locations above. Leave `BepInEx/config` in place to keep your preferences.
+For updates, close the game and back up the current plugin and any other files you replace. If the new package specifies the same dependencies, copy its plugin and, for VR, its subsystem manifest to the same locations above. Leave `BepInEx/config` in place to keep your preferences.
 
 ## Manual removal and rollback
 
@@ -51,4 +51,4 @@ For updates, close the game and back up the current plugin and any other files y
 2. For VR, remove the `xrsdk-pre-init-library=UnityOpenXR` line added for this mod from `I Know a Guy_Data/boot.config`. If the only edit since installation was adding that line, you can instead restore the original backup. If another setup owned the line before this installation, keep its original configuration.
 3. For a full rollback of your manual changes, restore any files you replaced from your backup and remove only the files you added. Keep shared BepInEx files if other mods use them. Leave saves, `BepInEx/config`, and files modified by other mods in place.
 
-To re-enable a temporarily disabled VR setup, move the plugin back to `BepInEx/plugins` and restore the VR boot line after confirming the supported game build. For Companion, moving its plugin back is sufficient.
+To re-enable a temporarily disabled VR setup, move the plugin back to `BepInEx/plugins` and restore the VR boot line. For Companion, moving its plugin back is sufficient.

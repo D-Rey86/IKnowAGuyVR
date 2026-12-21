@@ -2,7 +2,7 @@
 
 An unofficial PCVR mod for **I Know a Guy: Shady Life Simulator**, with stereo OpenXR rendering, motion controls, physical item handling, and an interactive wrist dashboard.
 
-**Version 1.0.1** includes the loader and first-launch dependencies inside each release ZIP.
+**[Download 1.0.2](https://github.com/D-Rey86/IKnowAGuyVR/releases/tag/v1.0.2)** fixes VR startup after game updates. Press the left Menu button on Touch controllers or double-click the movement stick to pause and resume.
 
 ## Features
 
@@ -20,13 +20,15 @@ Open **Settings > VR** for configuration and the motion controller reference. [C
 
 ## Install
 
-Download the **VR** package to play in VR, or the **Companion** package to see other players' tracked movement while playing flatscreen. Install one package per player. Extract the entire ZIP, close the game, run `Install.cmd`, and select the folder containing `I Know a Guy.exe`. [GitHub releases](https://github.com/D-Rey86/IKnowAGuyVR/releases)
+The **with D-Rey Mods** ZIP includes one launcher and both packages. Extract it outside the game folder and follow READ-ME-FIRST.md.
 
-The installer checks the supported game version, installs the dependencies from the ZIP, and backs up replaced files. It preserves saves and settings. See [installation, updates, disabling and rollback](Docs/INSTALLATION.md).
+For standalone installation, download the **VR** package to play in VR, or the **Companion** package to see other players' tracked movement while playing flatscreen. Install one package per player. Extract the entire ZIP, close the game, run `Install.cmd`, and select the folder containing `I Know a Guy.exe`. [GitHub releases](https://github.com/D-Rey86/IKnowAGuyVR/releases)
+
+The installer checks required game files, installs the dependencies from the ZIP, and backs up replaced files. It preserves saves and settings. See [installation, updates, disabling and rollback](Docs/INSTALLATION.md).
 
 If the installer cannot run, follow [manual installation and removal](Docs/MANUAL-INSTALL.md). The release ZIP also includes a copy of the manual guide and the motion controller binding reference in its top folder.
 
-Requires Windows x64, Direct3D 11, Steam build **25861408**, and a working OpenXR PCVR setup for VR play. This is not a standalone headset app. Start your headset/runtime before launching the game normally through Steam.
+Requires Windows x64, Direct3D 11, the Steam game, and a working OpenXR PCVR setup for VR play. This is not a standalone headset app. Start your headset/runtime before launching the game normally through Steam.
 
 ## Compatibility and support
 

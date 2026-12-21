@@ -42,6 +42,7 @@ internal static class ControllerTransport
             {
                 for(int h=0;h<2;++h)
                 {
+                    if(h==1 && right==null) continue;
                     string actionName=(h==0?"left_":"right_")+name;
                     ulong a=Action(set,actionName,actionName,type,Guid.Empty,new[]{paths[h]},1,false,new[]{usage},1);
                     if(a==0) throw new InvalidOperationException("Controller action creation failed: "+actionName);
@@ -54,6 +55,7 @@ internal static class ControllerTransport
             Add("stickclick",0,"Primary2DAxisClick","/input/thumbstick/click","/input/thumbstick/click");
             Add("primary",0,"PrimaryButton",index?"/input/a/click":"/input/x/click","/input/a/click");
             Add("secondary",0,"SecondaryButton",index?"/input/b/click":"/input/y/click","/input/b/click");
+            if(!index) Add("menu",0,"MenuButton","/input/menu/click",null);
             Add("trigger",1,"Trigger","/input/trigger/value","/input/trigger/value");
             Add("grip",1,"Grip","/input/squeeze/value","/input/squeeze/value");
             Add("haptic",4,"Haptic","/output/haptic","/output/haptic");
@@ -80,14 +82,14 @@ internal static class ControllerTransport
     private static extern void HapticImpulse(uint id,float amplitude,float frequency,float duration);
     internal struct Hand
     {
-        internal bool Tracked, Primary, PrimaryPressed, Secondary, Trigger, Grip, Click;
+        internal bool Tracked, Primary, PrimaryPressed, Secondary, Trigger, Grip, Click, Menu;
         internal Vector2 Stick;
         internal Vector3 Position, AimPosition;
         internal Quaternion Rotation, AimRotation;
         internal float GripValue,TriggerValue;
     }
     private static IdAt idAt; private static Valid valid; private static Bool boolean; private static UInt integer; private static Float scalar; private static Vec2 vec2; private static Vec3 vec3; private static Quat quat;
-    private static Span tracking,position,rotation,aimPosition,aimRotation,stick,primary,secondary,trigger,grip,click;
+    private static Span tracking,position,rotation,aimPosition,aimRotation,stick,primary,secondary,trigger,grip,click,menu;
     private static ulong leftId,rightId,headId; private static float retry;
     private static uint leftHapticId,rightHapticId;
     private static bool headFound;
@@ -111,7 +113,7 @@ internal static class ControllerTransport
         quat=Bind<Quat>("UnityEngine.XR.InputDevices::TryGetFeatureValue_Quaternionf_Injected");
         tracking=Usage("TrackingState"); position=Usage("DevicePosition");rotation=Usage("DeviceRotation");
         aimPosition=Usage("PointerPosition"); aimRotation=Usage("PointerRotation");stick=Usage("Primary2DAxis");
-        primary=Usage("PrimaryButton");secondary=Usage("SecondaryButton");trigger=Usage("Trigger");grip=Usage("Grip");click=Usage("Primary2DAxisClick");
+        primary=Usage("PrimaryButton");secondary=Usage("SecondaryButton");trigger=Usage("Trigger");grip=Usage("Grip");click=Usage("Primary2DAxisClick");menu=Usage("MenuButton");
         Ready=true;
     }
     internal static bool Pulse(bool left,float amplitude,float duration)
@@ -147,6 +149,7 @@ internal static class ControllerTransport
         h.TriggerValue=triggerValid?Mathf.Clamp01(t):0;h.Trigger=triggerValid&&t>=(previous.Trigger?.45f:.65f);
         bool gripValid=scalar(id,ref grip,out var g)!=0&&float.IsFinite(g);
         h.GripValue=gripValid?Mathf.Clamp01(g):0;h.Grip=gripValid&&g>=(previous.Grip?.45f:.65f);h.Click=Button(id,ref click);
+        h.Menu=id==leftId&&Button(id,ref menu);
         h.PrimaryPressed=previous.Tracked&&h.Primary&&!previous.Primary;
         return h;
     }

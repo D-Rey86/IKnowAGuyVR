@@ -4,8 +4,8 @@ Use the **VR** package for playing in VR. Use the **Companion** package only for
 
 ## Requirements
 
-- Windows x64, Direct3D 11, and a purchased copy of the supported game build.
-- Steam app **4173620**, build **25861408**, Unity **6000.3.21f1**. The installer checks the exact game and engine binary hashes, not just a version label.
+- Windows x64, Direct3D 11, and a purchased copy of the game.
+- Steam app **4173620** with UnityPlayer.dll and GameAssembly.dll.
 - For VR: a working PCVR headset and its selected OpenXR runtime. Standalone headset installation is not supported.
 - One release ZIP for your selected package. It contains the mod and the required loader files.
 
@@ -19,17 +19,17 @@ If the installer cannot run, follow the [manual installation guide](MANUAL-INSTA
 4. Connect your headset and ready your chosen OpenXR runtime, then launch the game normally through Steam. The first launch can take longer while BepInEx generates interop assemblies from the installed game and bundled libraries. Let that finish.
 5. Open **Settings > VR**. Set turning, locomotion, dominant hand, seated height, belt placement, and wrist size as desired.
 
-The installer preserves saves and existing mod settings, adds only the required XR pre-init line to `boot.config`, and does not change graphics-job flags or the system OpenXR selection. It refuses conflicting loader binaries or an unsupported game version. It never launches the game itself.
+The installer preserves saves and existing mod settings, adds only the required XR pre-init line to `boot.config`, and does not change graphics-job flags or the system OpenXR selection. It refuses conflicting loader binaries or missing game files. It never launches the game itself.
 
 ## Updating
 
 Close the game and run `Install.cmd` from the new package. Keep your existing settings. If you used the old development setup, the first managed update also backs up any files it replaces. Do not install both VR and Companion plugins.
 
-If a game update is rejected, wait for a compatible mod release. Do not bypass the binary check or replace the game's executable or game assemblies with files from another version.
+If a Steam update resets the OpenXR boot line, the VR plugin restores it for the next launch. Restart the game once. If startup still fails, check SubsystemProbe.log and the manual installation guide.
 
 ## Disable and enable
 
-Run `Disable.cmd` with the game closed to play without this plugin. For VR it also removes the mod's XR pre-init entry. `Enable.cmd` restores the disabled plugin and the entry after checking the game version. Other mods, saves, and settings remain in place.
+Run `Disable.cmd` with the game closed to play without this plugin. For VR it also removes the mod's XR pre-init entry. `Enable.cmd` restores the disabled plugin and the entry after checking required files. Other mods, saves, and settings remain in place.
 
 ## Uninstall and rollback
 

@@ -57,11 +57,18 @@ Run Rollback $game
 Assert (!(Test-Path $plugin) -and !(Test-Path (Join-Path $game 'winhttp.dll'))) 'Clean-install rollback removes newly installed files'
 Assert ((Hash $boot) -eq $original) 'Rollback restores exact original boot bytes'
 Assert ((Hash (Join-Path $game 'BepInEx/config/iknowaguyvr.subsystemprobe.cfg')) -eq $settings) 'All management operations preserve settings'
-$bad=Fixture 'unsupported'
-# Break the fixture hardlink by deleting its directory entry before creating bad bytes.
-Remove-Item -LiteralPath (Join-Path $bad 'GameAssembly.dll');[IO.File]::WriteAllText((Join-Path $bad 'GameAssembly.dll'),'unsupported')
-Reject {Run Install $bad} 'Unsupported game build' 'Unsupported game rejected before mutation'
-Assert (!(Test-Path (Join-Path $bad 'BepInEx/plugins'))) 'Unsupported game leaves no plugin'
+$bad=Fixture 'missing-binary'
+# Remove the fixture link only. Never modify the shared reference file.
+Remove-Item -LiteralPath (Join-Path $bad 'GameAssembly.dll')
+Reject {Run Install $bad} 'Missing game file: GameAssembly.dll' 'Missing game binary rejected'
+Assert (!(Test-Path (Join-Path $bad 'BepInEx/plugins'))) 'Missing binary leaves no plugin'
+[IO.File]::WriteAllText((Join-Path $bad 'GameAssembly.dll'),'different game build fixture')
+Run Install $bad
+Run Install $bad
+Run Disable $bad
+Run Enable $bad
+Assert (Test-Path (Join-Path $bad ('BepInEx/plugins/'+$manifest.Plugin))) 'Changed game bytes allow installation, repair and re-enable'
+Run Uninstall $bad
 $conflict=Fixture 'loader-conflict';[IO.File]::WriteAllText((Join-Path $conflict 'winhttp.dll'),'another loader')
 Reject {Run Install $conflict} 'Conflicting dependency preserved' 'Foreign loader rejected before mutation'
 Assert (([IO.File]::ReadAllText((Join-Path $conflict 'winhttp.dll'))) -eq 'another loader') 'Foreign loader bytes preserved'

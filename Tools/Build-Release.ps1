@@ -11,12 +11,10 @@ if(Test-Path -LiteralPath $output){throw 'Choose a new tag. Existing packages ar
 $game=(Resolve-Path -LiteralPath $GameDir).Path
 New-Item -ItemType Directory -Path $output|Out-Null
 $gameBinaries=[ordered]@{}
-$contract=Get-Content -LiteralPath (Join-Path $root 'ModPlugin/SubsystemProbe/EngineBinaryContract.cs') -Raw
-foreach($m in [regex]::Matches($contract,'\("([^"]+\.dll)", "([A-F0-9]{64})"\)')){
-    $gameBinaries[$m.Groups[1].Value]=$m.Groups[2].Value
-    if((Get-FileHash -LiteralPath (Join-Path $game $m.Groups[1].Value)).Hash -ne $m.Groups[2].Value){throw 'Build references do not match the supported game.'}
+# Reference fingerprints are provenance only. Installation checks required files.
+foreach($binary in 'UnityPlayer.dll','GameAssembly.dll'){
+    $gameBinaries[$binary]=(Get-FileHash -LiteralPath (Join-Path $game $binary)).Hash
 }
-if($gameBinaries.Count -ne 2){throw 'Could not read the exact game binary contract.'}
 $deps=Get-Content -LiteralPath (Join-Path $root 'Release/dependencies.json') -Raw|ConvertFrom-Json
 function Get-VerifiedDependency($Dependency){
     $path=Join-Path $DependencyCache $Dependency.Archive
@@ -82,7 +80,7 @@ foreach($role in @('VR','Companion')){
         [IO.File]::WriteAllText((Join-Path $package ($action+'.cmd')),$cmd,[Text.Encoding]::ASCII)
     }
     $entries=@(Get-ChildItem -LiteralPath $payload -Recurse -File|ForEach-Object {@{Path=$_.FullName.Substring($payload.Length+1).Replace('\','/');SHA256=(Get-FileHash -LiteralPath $_.FullName).Hash}})
-    @{Role=$role;Version=$version;Plugin=$dll;SteamApp='4173620';SteamBuild='25861408';GameBinaries=$gameBinaries;Payload=$entries}|ConvertTo-Json -Depth 7|Set-Content -LiteralPath (Join-Path $package 'package.json') -Encoding UTF8
+    @{Role=$role;Version=$version;Plugin=$dll;SteamApp='4173620';GameBinaries=$gameBinaries;Payload=$entries}|ConvertTo-Json -Depth 7|Set-Content -LiteralPath (Join-Path $package 'package.json') -Encoding UTF8
     $zip=$package+'.zip';Compress-Archive -LiteralPath $package -DestinationPath $zip
     $artifacts+=@{Role=$role;Version=$version;File=(Split-Path -Leaf $zip);SHA256=(Get-FileHash -LiteralPath $zip).Hash;PluginSHA256=(Get-FileHash -LiteralPath (Join-Path $plugins $dll)).Hash}
 }

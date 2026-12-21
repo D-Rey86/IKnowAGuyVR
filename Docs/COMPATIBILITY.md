@@ -29,6 +29,6 @@ Two- and three-client local tests covered VR and companion hosts, relay, VR/flat
 
 ## Game updates and other mods
 
-This release is tied to the game binaries listed in `package.json`. The installer rejects other binaries. The runtime also checks the native rendering contract, but that is not a guarantee that every earlier plugin initialization step is safe on an unsupported update. Disable the mod when the game updates until compatibility is confirmed.
+Game updates are allowed. Changes to required APIs or native layouts can still break compatibility. If an update removes the OpenXR startup line, the VR plugin backs up boot.config and restores the missing line for the next launch. Existing provider settings are preserved.
 
 Other mods that change rendering, camera stacks, input, player rigs or held-item presentation can conflict. Preserve the original installation and report the other mod versions when describing a problem.

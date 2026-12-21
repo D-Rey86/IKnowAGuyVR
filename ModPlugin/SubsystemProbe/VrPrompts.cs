@@ -59,7 +59,7 @@ internal static class VrPrompts
         Add(input.PhotoModeAction,VrControls.OffTrigger);Add(input.RecipeBookAction,VrControls.OffPrimary);
         Add(input.RideAction,VrControls.MainTrigger);Add(input.CancelAction,VrControls.MainSecondary);
         Add(input.SubmitAction,"Trigger / grip");Add(input.SkipAction,VrControls.MainPrimary+" / grip");
-        Add(input.ClickAction,"Trigger / grip");Add(input.QuickPauseAction,"Double "+VrControls.MoveStick+" click");
+        Add(input.ClickAction,"Trigger / grip");Add(input.QuickPauseAction,"Left Menu / double "+VrControls.MoveStick+" click");
         Add(input.ScrollAction,VrControls.TurnStick);Add(input.PunchAction,"Swing fist");
         for(int i=0;i<5;i++)Add(input.GetHudDrawerAction(i),"Click");
     }

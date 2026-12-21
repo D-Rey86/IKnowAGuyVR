@@ -100,7 +100,7 @@ internal static class MotionInput
         else if(!armed)
         {
             Release(__instance);active=false;previousLeft=l;previousRight=r;
-            armed=!(l.Primary||l.Secondary||l.Trigger||l.Grip||l.Click||r.Primary||r.Secondary||r.Trigger||r.Grip||r.Click);
+            armed=!(l.Menu||r.Menu||l.Primary||l.Secondary||l.Trigger||l.Grip||l.Click||r.Primary||r.Secondary||r.Trigger||r.Grip||r.Click);
             return;
         }
         bool dialog=ConversationActive;
@@ -143,7 +143,7 @@ internal static class MotionInput
                 else __instance.OnCancelPressed?.Invoke();
             }
             // Pause must remain reachable while its menu owns gameplay focus.
-            Pause(__instance,l.Click&&!previousLeft.Click);
+            Pause(l,r);
             previousLeft=l;previousRight=r;return;
         }
         active=true;
@@ -155,7 +155,7 @@ internal static class MotionInput
         bool placementAtStart=building!=null&&building.HasActivePreview;
         if(building!=null&&building.isReplacingMode)buildArmed=false;
         if(WheelOpen)
-        { ObjectGrabs.Suspend();Release(__instance);Pause(__instance,l.Click&&!previousLeft.Click);previousLeft=l;previousRight=r;return; }
+        { ObjectGrabs.Suspend();Release(__instance);Pause(l,r);previousLeft=l;previousRight=r;return; }
         var top=interaction==null?null:interaction.cachedTopItem;
         if(top!=item) { item=top;photo=item==null?null:item.GetComponent<PhotoCamera>();cargo=item==null?null:item.GetComponent<CargoBox>(); }
         ObjectGrabs.Tick(interaction,!PhotoMode&&!dialog,placementAtStart,__instance);
@@ -228,7 +228,7 @@ internal static class MotionInput
         }
         if(l.Click!=previousLeft.Click) __instance.OnSprintChanged?.Invoke(l.Click);
         MotionPunch.Tick(interaction,placementAtStart||placementNow);
-        Pause(__instance,l.Click&&!previousLeft.Click);
+        Pause(l,r);
         previousLeft=l;previousRight=r;
     }
     private static void HeldUse(InteractionManager __instance,out HeldUseScope __state)
@@ -258,11 +258,14 @@ internal static class MotionInput
         if(packed!=null&&packed.HasWholePizza()&&__instance.heldItems.Contains(packed.gameObject))
             ObjectGrabs.AdoptPacked(__instance,packed.gameObject,__state.Left);
     }
-    private static void Pause(InputManager input,bool pressed)
+    private static void Pause(in ControllerTransport.Hand l,in ControllerTransport.Hand r)
     {
-        if(!pressed||!Probe.Focused) return;
+        if(!armed||!Probe.Focused) return;
+        // Menu stays on the physical left controller for either dominant hand.
+        bool menuPressed=(l.Menu||r.Menu)&&!(previousLeft.Menu||previousRight.Menu);
+        if(!menuPressed&&!(l.Click&&!previousLeft.Click)) return;
         float now=Time.unscaledTime;
-        if(now-lastClick<=.32f)
+        if(menuPressed||now-lastClick<=.32f)
         {
             lastClick=-100;
             var hud=HUDManager.LocalInstance;
